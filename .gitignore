@@ -1,0 +1,9 @@
+.env
+contracts/.env
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+node_modules/
+.next/
+contracts/.venv-slither/

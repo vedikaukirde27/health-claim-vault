@@ -1,0 +1,11 @@
+﻿{
+    "11155111":  {
+                     "adminDelay":  300,
+                     "HealthClaimVault":  "0xa49a71285968BE821c21742F22E6393FC06f6769",
+                     "network":  "sepolia",
+                     "pendingExpiry":  3600,
+                     "chainId":  11155111,
+                     "deployBlock":  12223615,
+                     "MockUSDC":  "0xb539aB39a63853bFF80D191f3196492be8B8264c"
+                 }
+}

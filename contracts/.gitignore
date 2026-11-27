@@ -1,0 +1,8 @@
+# Environment secrets (never commit private keys or RPC keys)
+.env
+.env.*
+
+# Foundry build and test artifacts
+out/
+cache/
+broadcast/

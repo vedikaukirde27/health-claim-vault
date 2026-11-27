@@ -1,0 +1,21 @@
+name: contracts-ci
+
+on: [push, pull_request]
+
+jobs:
+  foundry:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install dependencies
+        run: forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0 --no-git
+      - name: Check formatting
+        run: forge fmt --check
+      - name: Build contracts
+        run: forge build --sizes
+      - name: Run tests
+        run: forge test -vv

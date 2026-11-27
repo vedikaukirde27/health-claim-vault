@@ -1,0 +1,8 @@
+﻿{
+  "chainId": 11155111,
+  "network": "sepolia",
+  "contracts": {
+    "MockUSDC": "",
+    "HealthClaimVault": ""
+  }
+}
