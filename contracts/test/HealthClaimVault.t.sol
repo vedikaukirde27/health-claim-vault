@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+
 import {console2} from "forge-std/console2.sol";
+import {IAccessControlDefaultAdminRules} from "@openzeppelin/contracts/access/extensions/IAccessControlDefaultAdminRules.sol";
 import {Test} from "forge-std/Test.sol";
 import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol";
 import {
@@ -1185,8 +1187,13 @@ contract HealthClaimVaultTest is Test {
         vm.expectRevert(HealthClaimVault.ZeroAddress.selector);
         new HealthClaimVault(address(0), insurer, 1 days, 7 days);
 
-        // Zero admin address in constructor.
-        vm.expectRevert(HealthClaimVault.ZeroAddress.selector);
+        // Zero admin address in constructor (reverts via AccessControlDefaultAdminRules).
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IAccessControlDefaultAdminRules.AccessControlInvalidDefaultAdmin.selector,
+                address(0)
+            )
+        );
         new HealthClaimVault(address(usdc), address(0), 1 days, 7 days);
 
         // Zero hospital address in approveHospital.
