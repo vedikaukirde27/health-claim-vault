@@ -5,8 +5,8 @@
     "deployBlock": 1
   },
   "11155111": {
-    "vault": "",
-    "usdc": "",
-    "deployBlock": 0
+    "vault": "0xa49a71285968be821c21742f22e6393fc06f6769",
+    "usdc": "0xb539ab39a63853bff80d191f3196492be8b8264c",
+    "deployBlock": 12223617
   }
 }
